@@ -1,0 +1,26 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { MapPin, CalendarDays, Clock } from 'lucide-react';
+import { events } from '../utils/runningEventsSection';
+const boxes = Array.from({ length: 16 }, (_, i) => i);
+const RunningEventsSection = () => {
+    return (_jsxs("section", { className: 'w-full bg-[#1b1b1b] text-white py-16 px-3 sm:px-8 overflow-hidden', children: [_jsxs("div", { className: 'flex justify-between items-center mb-10 flex-wrap', children: [_jsxs("div", { children: [_jsx("h4", { className: 'text-xs sm:text-sm uppercase tracking-[3px] text-[#c3e92d] font-semibold mb-2', children: "Running Events" }), _jsx("h2", { className: 'text-base sm:text-lg md:text-2xl font-bold uppercase', children: "Running Events Coming Up Include" })] }), _jsx("p", { className: 'uppercase text-xs sm:text-sm font-semibold cursor-pointer hover:underline mt-3 sm:mt-0', children: "\u00BB View All" })] }), _jsx("div", { className: 'flex flex-col gap-6 items-center', children: events.map((event, index) => (_jsx("div", { className: 'relative w-full  max-w-6xl h-auto  overflow-hidden', style: {
+                        backgroundImage: `url(${event.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }, children: _jsxs("div", { className: 'relative flex justify-between items-stretch h-full', children: [_jsx("div", { className: 'absolute bg-[#c3e92d] bottom-0 left-0 \r\n                           h-[100px] sm:h-[90px] md:h-[100px] \r\n                           py-1 sm:py-3 md:py-6 lg:py-10\r\n                           w-[115px] sm:w-[140px] md:w-[210px] lg:w-[310px]\r\n                           z-10 transition-all duration-300', style: {
+                                    clipPath: 'polygon(0 0, 90% 0, 100% 14%, 86% 100%, 0 100%)',
+                                } }), _jsxs("div", { className: 'absolute bg-black text-white flex flex-col justify-start\r\n             pt-3 sm:pt-6 md:pt-8\r\n             px-1 sm:px-4 md:px-6 lg:px-10 \r\n             w-[130px] sm:w-[170px] md:w-[240px] lg:w-[350px]\r\n             left-0 h-full z-20 transition-all duration-300', style: {
+                                    clipPath: 'polygon(0 0, 90% 0, 100% 25%, 70% 100%, 0 100%)',
+                                }, children: [_jsx("h3", { className: 'text-[6px] sm:text-[10px] md:text-[13px] lg:text-[16px] font-semibold mb-[2px] sm:mb-2 md:mb-3 uppercase leading-tight relative z-10', children: event.title }), _jsxs("div", { className: 'flex items-center text-gray-300 text-[4px] sm:text-[10px] md:text-[6px] \r\n  lg:text-[12px] mb-[2px] relative z-10', children: [_jsx(MapPin, { className: 'text-[#c3e92d] mr-1 sm:mr-2', size: 9 }), event.location] }), _jsxs("div", { className: 'flex items-center text-gray-300 text-[4px] sm:text-[4px] md:text-[10px] lg:text-[13px] mb-[2px] relative z-10', children: [_jsx(CalendarDays, { className: 'text-[#c3e92d] mr-1 sm:mr-2', size: 9 }), event.date] }), _jsxs("div", { className: 'flex items-center text-gray-300 text-[4px] sm:text-[4px] md:text-[10px] lg:text-[13px] relative z-10', children: [_jsx(Clock, { className: 'text-[#c3e92d] mr-1 sm:mr-2', size: 9 }), event.time] })] }), _jsxs("div", { className: 'bg-black flex flex-row justify-between ml-auto h-full z-0', children: [_jsxs("div", { className: 'flex flex-col justify-center items-center\r\n                                px-2 sm:px-4 md:px-6 lg:px-10\r\n                                w-[100px] sm:w-[150px] md:w-[190px] lg:w-[250px]', children: [_jsx("h4", { className: 'text-[#c3e92d] uppercase text-[8px] sm:text-[10px] md:text-sm mb-[2px] sm:mb-2 tracking-wider', children: "Ticket" }), _jsx("p", { className: 'text-lg sm:text-2xl md:text-3xl lg:text-5xl font-bold mb-[2px]', children: event.price }), _jsx("span", { className: 'text-[6px] sm:text-[9px] md:text-xs text-gray-400 mb-[3px] sm:mb-4', children: "/ Ticket" }), _jsx("button", { className: 'bg-[#c3e92d] text-black font-semibold uppercase tracking-wide \r\n                                     px-3 sm:px-5 md:px-6 py-[1px] sm:py-2 rounded \r\n                                     text-[6px] sm:text-[9px] md:text-[12px] \r\n                                     hover:bg-[#a8d627] transition-all', children: "Learn More" })] }), _jsx("div", { className: 'flex justify-center', children: [0, 1].map((pillar) => (_jsx("div", { className: 'flex flex-col', children: boxes.map((_, i) => {
+                                                const isEven = i % 2 === 0;
+                                                const color = pillar === 0
+                                                    ? isEven
+                                                        ? 'bg-black'
+                                                        : 'bg-[#c3e92d]'
+                                                    : isEven
+                                                        ? 'bg-[#c3e92d]'
+                                                        : 'bg-black';
+                                                return (_jsx("div", { className: `w-[10px] h-[16px] sm:w-2 sm:h-[16px] ${color}` }, i));
+                                            }) }, pillar))) })] })] }) }, index))) })] }));
+};
+export default RunningEventsSection;

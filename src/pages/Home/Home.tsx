@@ -1,5 +1,6 @@
 import { useLocalStorage } from '../../utils/useLocalStorage'
 import TaskForm from './components/taskForm'
+import TaskList from './components/TaskList'
 import type { Task } from './utils/taskTypes'
 
 const Home = () => {
@@ -16,22 +17,20 @@ const Home = () => {
       ...prev,
     ])
 
+  const toggleTask = (id: string) =>
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    )
+
+  const deleteTask = (id: string) =>
+    setTasks((prev) => prev.filter((t) => t.id !== id))
+
   return (
     <section className='max-w-3xl mx-auto px-4 py-10'>
       <h2 className='text-2xl font-bold mb-4'>My Tasks ({tasks.length})</h2>
 
       <TaskForm existingTexts={tasks.map((t) => t.text)} onAdd={addTask} />
-
-      <ul className='mt-6 space-y-2'>
-        {tasks.map((t) => (
-          <li
-            key={t.id}
-            className='p-3 bg-white rounded border border-gray-200'
-          >
-            {t.text}
-          </li>
-        ))}
-      </ul>
+      <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />
     </section>
   )
 }

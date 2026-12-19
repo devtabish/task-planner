@@ -1,0 +1,8 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { MapPin, Mail, Instagram, Facebook, Twitter, Youtube, } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
+const NavbarTop = () => {
+    return (_jsx("div", { className: 'bg-[#c3e92d] text-black text-sm py-2 hidden md:block', children: _jsxs("div", { className: 'container mx-auto px-10 lg:px-16 flex items-center justify-between', children: [_jsxs("div", { className: 'flex items-center space-x-6', children: [_jsxs("div", { className: 'flex items-center space-x-1', children: [_jsx(Mail, { size: 16 }), _jsx("span", { children: "example@gmail.com" })] }), _jsxs("div", { className: 'flex items-center space-x-1', children: [_jsx(MapPin, { size: 16 }), _jsx("span", { children: "1st Street, Easton, PA 18040 | Chester Country" })] })] }), _jsxs("div", { className: 'flex items-center space-x-3', children: [_jsx("a", { href: '#', className: 'hover:text-pink-500 transition-colors', children: _jsx(Instagram, { size: 16 }) }), _jsx("a", { href: '#', className: 'hover:text-blue-700 transition-colors', children: _jsx(Facebook, { size: 16 }) }), _jsx("a", { href: '#', className: 'hover:text-blue-500 transition-colors', children: _jsx(Twitter, { size: 16 }) }), _jsx("a", { href: '#', className: 'hover:text-red-600 transition-colors', children: _jsx(Youtube, { size: 16 }) }), _jsx("a", { href: '#', className: 'hover:text-blue-700 transition-colors', children: _jsx(FontAwesomeIcon, { icon: faLinkedin, size: 'lg' }) })] })] }) }));
+};
+export default NavbarTop;
