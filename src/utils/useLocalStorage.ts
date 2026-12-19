@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
 
-export function useLocalStorage<T>(key: string, initialValue: T) {
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+  isValid?: (v: unknown) => v is T,
+) {
   const [value, setValue] = useState<T>(() => {
     try {
       const saved = localStorage.getItem(key)
-      return saved ? (JSON.parse(saved) as T) : initialValue
+      if (!saved) return initialValue
+      const parsed: unknown = JSON.parse(saved)
+      if (isValid && !isValid(parsed)) return initialValue
+      return parsed as T
     } catch {
       return initialValue
     }
