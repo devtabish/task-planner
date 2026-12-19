@@ -4,7 +4,7 @@ import FilterBadges from './components/FilterBadge'
 import TaskForm from './components/taskForm'
 import TaskList from './components/TaskList'
 import type { Filter, Task } from './utils/taskTypes'
-
+import { isTaskArray } from './utils/taskTypes'
 const emptyMessages: Record<Filter, string> = {
   all: 'No tasks yet. Add your first task above.',
   pending: 'No pending tasks. Nice work!',
@@ -12,7 +12,7 @@ const emptyMessages: Record<Filter, string> = {
 }
 
 const Home = () => {
-  const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', [])
+  const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', [], isTaskArray)
   const [filter, setFilter] = useState<Filter>('all')
 
   const addTask = (text: string) =>
