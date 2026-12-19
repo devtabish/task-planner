@@ -1,42 +1,36 @@
 import { useLocalStorage } from '../../utils/useLocalStorage'
+import TaskForm from './components/taskForm'
+import TaskList from './components/TaskList'
 import type { Task } from './utils/taskTypes'
 
 const Home = () => {
   const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', [])
 
-  const addTestTask = () =>
+  const addTask = (text: string) =>
     setTasks((prev) => [
-      ...prev,
       {
         id: crypto.randomUUID(),
-        text: `Test task ${prev.length + 1}`,
+        text,
         completed: false,
         createdAt: Date.now(),
       },
+      ...prev,
     ])
+
+  const toggleTask = (id: string) =>
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    )
+
+  const deleteTask = (id: string) =>
+    setTasks((prev) => prev.filter((t) => t.id !== id))
 
   return (
     <section className='max-w-3xl mx-auto px-4 py-10'>
-      <h2 className='text-2xl font-bold'>Tasks: {tasks.length}</h2>
+      <h2 className='text-2xl font-bold mb-4'>My Tasks ({tasks.length})</h2>
 
-      <button
-        onClick={addTestTask}
-        className='mt-4 px-4 py-2 bg-blue-600 text-white rounded'
-      >
-        Add test task
-      </button>
-      <button
-        onClick={() => setTasks([])}
-        className='mt-4 ml-3 px-4 py-2 border rounded'
-      >
-        Clear all
-      </button>
-
-      <ul className='mt-4 space-y-1'>
-        {tasks.map((t) => (
-          <li key={t.id}>{t.text}</li>
-        ))}
-      </ul>
+      <TaskForm existingTexts={tasks.map((t) => t.text)} onAdd={addTask} />
+      <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />
     </section>
   )
 }
